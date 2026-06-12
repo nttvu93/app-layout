@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layout Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">LS</span>
+          <div>
+            <strong>Layout Studio</strong>
+            <span id="projectMeta">1:1 - 3000 x 3000 px</span>
+          </div>
+        </div>
+        <div class="toolbar" aria-label="Project actions">
+          <button id="newProjectBtn" class="icon-button" type="button" title="Lam moi">+</button>
+          <button id="saveProjectBtn" class="icon-button" type="button" title="Luu tren may">S</button>
+          <button id="downloadJsonBtn" class="icon-button" type="button" title="Tai file project">J</button>
+          <button id="downloadSvgBtn" class="ghost-button" type="button">SVG</button>
+          <button id="downloadMockupBtn" class="ghost-button" type="button">Mockup PNG</button>
+          <button id="downloadTemplateBtn" class="primary-button" type="button">Template PNG</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="panel image-panel" aria-label="Image library">
+          <div class="panel-header">
+            <h2>Images</h2>
+            <button id="importImagesBtn" class="file-button" type="button">Import</button>
+            <input id="imageInput" type="file" accept="image/*" multiple />
+          </div>
+          <div id="imageLibrary" class="image-library"></div>
+        </aside>
+
+        <section class="stage-panel" aria-label="Layout preview">
+          <div class="stage-toolbar">
+            <div class="ratio-tabs" id="ratioTabs" role="group" aria-label="Ty le"></div>
+            <div class="view-tools">
+              <button id="fitCoverBtn" type="button">Cover</button>
+              <button id="fitContainBtn" type="button">Fit</button>
+              <button id="clearSlotBtn" type="button">Clear</button>
+            </div>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="previewCanvas" aria-label="Preview canvas"></canvas>
+          </div>
+        </section>
+
+        <aside class="panel settings-panel" aria-label="Layout settings">
+          <div class="panel-header">
+            <h2>Layouts</h2>
+            <span id="layoutCount">0 mau</span>
+          </div>
+          <div id="layoutList" class="layout-list"></div>
+
+          <div class="details">
+            <h2>Template</h2>
+            <label class="control-row">
+              <span>Gap</span>
+              <input id="gapRange" type="range" min="0" max="160" value="56" />
+              <output id="gapValue">56px</output>
+            </label>
+            <label class="control-row">
+              <span>Margin</span>
+              <input id="marginRange" type="range" min="0" max="180" value="70" />
+              <output id="marginValue">70px</output>
+            </label>
+            <label class="control-row">
+              <span>Bo goc</span>
+              <input id="radiusRange" type="range" min="0" max="200" value="42" />
+              <output id="radiusValue">42px</output>
+            </label>
+            <label class="control-row">
+              <span>Border</span>
+              <input id="strokeRange" type="range" min="0" max="36" value="8" />
+              <output id="strokeValue">8px</output>
+            </label>
+            <label class="color-row">
+              <span>Background</span>
+              <input id="frameColor" type="color" value="#ffffff" />
+            </label>
+            <div class="background-row">
+              <span>BG image</span>
+              <button id="backgroundImageBtn" class="small-button" type="button">Choose</button>
+              <button id="clearBackgroundBtn" class="small-button" type="button">Clear</button>
+              <input id="backgroundImageInput" type="file" accept="image/*" />
+              <output id="backgroundImageName">None</output>
+            </div>
+            <label class="color-row">
+              <span>Border</span>
+              <input id="strokeColor" type="color" value="#000000" />
+            </label>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <template id="imageTileTemplate">
+      <button class="image-tile" type="button" draggable="true">
+        <img alt="" />
+        <span></span>
+      </button>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
